@@ -96,6 +96,10 @@ ul.plain { margin: 0; padding-left: 20px; list-style-type: square; display: flex
 .pic.beige { background: var(--beige-ground); color: var(--beige-inksoft); }
 
 /* empty slot for something not supplied yet. On the live site a missing value is removed. */
+/* real screenshots: shown whole, never cropped, no frame */
+.pic img, .hero-in > img { display: block; margin: auto; width: auto; height: auto; max-width: 100%; max-height: 320px; }
+.hero-in > img { max-height: 420px; }
+.shots img { display: block; width: auto; height: auto; max-width: 100%; max-height: 420px; }
 .slot { flex: 1; border: 1px dashed currentColor; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; font: 400 11px/16px "IBM Plex Mono", ui-monospace, monospace; }
 
 /* product page hero: the product's own ground, colours, name face and button colours.
@@ -157,7 +161,7 @@ ul.plain { margin: 0; padding-left: 20px; list-style-type: square; display: flex
 .files li:last-child { border-bottom: 1px solid var(--line); }
 .files a { padding: 12px 0; }
 .files .value { color: var(--muted); white-space: nowrap; }
-.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .shots .slot { min-height: 160px; color: var(--muted); }
 
 /* footer: pinned to the bottom of a short page */
@@ -190,7 +194,6 @@ ul.plain { margin: 0; padding-left: 20px; list-style-type: square; display: flex
   .sound { max-width: 720px; }
   .news.full li { grid-template-columns: 96px minmax(0, 1fr); }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; }
-  .shots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .ft-in { padding: 16px 64px; max-width: 1152px; margin: 0 auto; }
   .ft .lock { flex-basis: auto; margin-right: auto; padding: 0; }
 }
