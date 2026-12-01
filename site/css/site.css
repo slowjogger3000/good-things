@@ -1,0 +1,202 @@
+/* Good Things site. Source of truth: design/system/tokens.json.
+   Night is the default. Day follows prefers-color-scheme: light. */
+
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/SchibstedGrotesk-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/SchibstedGrotesk-Medium.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/IBMPlexMono-Regular.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/IBMPlexMono-Medium.woff2") format("woff2"); }
+@font-face { font-family: Newsreader; font-weight: 300; font-style: normal; font-display: swap; src: url("../fonts/Newsreader-Light.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/InstrumentSerif-Regular.woff2") format("woff2"); }
+
+:root {
+  --ground: #221C14; --raised: #2C251B; --line: #4A4032;
+  --text: #DED2BC; --muted: #A89C86; --lamp: #D9B27A;
+  /* product areas only, never themed */
+  --wm-sky: #1E1C31; --wm-sand: #DED2BC; --wm-moonlight: #B2BED8; --wm-chord: #8A6FB0;
+  --beige-ground: #DDD3BD; --beige-face: #EFE8D6; --beige-ink: #221C14; --beige-inksoft: #4F4634;
+  --beige-clay: #936255; --beige-khaki: #B5A37A; --beige-sage: #809A8C; --beige-plum: #5E4458;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --ground: #E9E1D0; --raised: #DDD3BD; --line: #B8AC94;
+    --text: #221C14; --muted: #5A4F3E; --lamp: #6B4E26;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; }
+* { transition: opacity 600ms ease-out, color 200ms ease-out, border-color 200ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ground);
+  color: var(--text);
+  font: 400 16px/24px "Schibsted Grotesk", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* links: lamp marks the link under the pointer, the focus ring and the current page */
+a { color: inherit; text-decoration: none; }
+a:hover{ color: var(--lamp); }
+a:focus-visible, button:focus-visible{ outline: 2px solid var(--lamp); outline-offset: 2px; }
+a.text { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* type */
+.label { margin: 0; font: 500 11px/16px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.value { font: 400 13px/18px "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; line-height: 20px; }
+p { margin: 0; max-width: 64ch; }
+.h { margin: 0; font: 500 20px/26px "Schibsted Grotesk", system-ui, sans-serif; }
+.name-wm { margin: 0; font: 300 32px/36px Newsreader, Georgia, serif; }
+.name-beige { margin: 0; font: 400 36px/36px "Instrument Serif", Georgia, serif; }
+
+/* logo lockup: symbol 0.7em high, on the word's baseline */
+.lock { display: inline-flex; align-items: baseline; gap: .486em; /* 0.75u: cap height .703em × .75, less the G side bearing .041em */ font: 500 22px/1 "Schibsted Grotesk", system-ui, sans-serif; letter-spacing: -.01em; white-space: nowrap; color: var(--text); }
+.lock svg { height: .7em; width: auto; flex: none; }
+
+/* header */
+.hd { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; }
+.hd .lock { padding: 11px 0; }
+.nav { display: flex; gap: 24px; }
+.nav a { font-size: 14px; line-height: 20px; color: var(--muted); padding: 12px 0; }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--lamp); }
+
+/* page body */
+.bd { width: 100%; padding: 0 24px 48px; display: flex; flex-direction: column; gap: 48px; }
+.bd.after-hero { padding-top: 48px; }
+.home-line { margin: 64px 0 0; font: 500 28px/32px "Schibsted Grotesk", system-ui, sans-serif; letter-spacing: -.01em; }
+.pg-head { margin-top: 48px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.title { margin: 0; font: 500 28px/32px "Schibsted Grotesk", system-ui, sans-serif; letter-spacing: -.01em; }
+.stack { display: flex; flex-direction: column; gap: 24px; }
+.prose { display: flex; flex-direction: column; gap: 16px; max-width: 64ch; }
+.sec { display: flex; flex-direction: column; gap: 12px; }
+.secs { display: flex; flex-direction: column; gap: 32px; max-width: 64ch; }
+.secs .sec { gap: 8px; }
+ul.plain { margin: 0; padding-left: 20px; list-style-type: square; display: flex; flex-direction: column; gap: 4px; max-width: 64ch; }
+.links { display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 14px; line-height: 20px; }
+.links a { padding: 12px 0; }
+
+/* buttons */
+.btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-block; border: 1px solid var(--muted); padding: 9px 14px; font-size: 14px; line-height: 20px; color: var(--text); }
+.btn:hover{ color: var(--lamp); border-color: var(--lamp); }
+
+/* product card: the company frames, the product fills the picture */
+.card { border: 1px solid var(--line); background: var(--raised); display: flex; flex-direction: column; }
+.card .pic { min-height: 200px; padding: 16px; display: flex; }
+.card .tx { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.card .btns { display: none; }
+.pic.wm { background: var(--wm-sky); color: var(--wm-moonlight); }
+.pic.beige { background: var(--beige-ground); color: var(--beige-inksoft); }
+
+/* empty slot for something not supplied yet. On the live site a missing value is removed. */
+.slot { flex: 1; border: 1px dashed currentColor; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; font: 400 11px/16px "IBM Plex Mono", ui-monospace, monospace; }
+
+/* product page hero: the product's own ground, colours, name face and button colours.
+   Inside a hero, hover and focus use the product's text colour, never lamp. */
+.hero { width: 100%; }
+.hero.wm { background: var(--wm-sky); color: var(--wm-sand); --p-text: var(--wm-sand); --p-soft: var(--wm-moonlight); }
+.hero.beige { background: var(--beige-ground); color: var(--beige-ink); --p-text: var(--beige-ink); --p-soft: var(--beige-inksoft); }
+.hero-in { padding: 48px 24px; display: flex; flex-direction: column; gap: 24px; }
+.hero-tx { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.hero .soft, .hero .label { color: var(--p-soft); }
+.plogo { display: flex; flex-direction: column; align-items: flex-start; }
+.pname { margin: 0; }
+.hero.wm .pname { font: 300 40px/1 Newsreader, Georgia, serif; }
+.hero.beige .pname { font: 400 60px/1 "Instrument Serif", Georgia, serif; }
+.bar { display: flex; height: 6px; width: 64px; }
+.bar i { flex: 1; }
+.bar i:nth-child(1) { background: var(--beige-clay); }
+.bar i:nth-child(2) { background: var(--beige-khaki); }
+.bar i:nth-child(3) { background: var(--beige-sage); }
+.bar i:nth-child(4) { background: var(--beige-plum); }
+.hero .bar { width: 110px; margin-top: 8px; }
+/* endorsement: 30% of the name size, never under 11 px; gap above 3/4 of its size */
+.endo { display: flex; align-items: baseline; gap: .4em; margin-top: 9px; font: 400 12px/1 "Schibsted Grotesk", system-ui, sans-serif; white-space: nowrap; color: var(--p-soft); }
+.endo svg { height: .7em; width: auto; flex: none; }
+.hero.beige .endo { font-size: 18px; margin-top: 14px; }
+.hero .btn { border-color: var(--p-soft); color: var(--p-text); }
+.hero a:hover{ color: var(--p-text); border-color: var(--p-text); }
+.hero a:focus-visible{ outline-color: var(--p-text); }
+.hero .slot { min-height: 280px; color: var(--p-soft); }
+
+/* facts */
+.facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.fact { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
+
+/* 1 sound to play */
+.sound { border: 1px solid var(--line); padding: 16px; display: flex; gap: 16px; align-items: center; font-size: 14px; line-height: 20px; }
+.sound-tx { display: flex; flex-direction: column; gap: 2px; }
+.play { width: 44px; height: 44px; flex: none; padding: 0; border: 1px solid var(--muted); background: none; color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.play:hover{ color: var(--lamp); border-color: var(--lamp); }
+.play [hidden]{ display: none; }
+
+/* news list */
+.news { list-style: none; margin: 0; padding: 0; }
+.news li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; }
+.news li:last-child { border-bottom: 1px solid var(--line); }
+.news time { color: var(--muted); padding-top: 1px; }
+.news.full { max-width: 720px; }
+.news.full li { grid-template-columns: minmax(0, 1fr); padding: 16px 0; font-size: 16px; line-height: 24px; }
+.more { font-size: 14px; line-height: 20px; color: var(--muted); align-self: flex-start; padding: 12px 0; margin: -4px 0 -12px; }
+
+/* press */
+.tiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.tile { border: 1px solid var(--line); min-height: 160px; display: flex; align-items: center; justify-content: center; }
+.tile svg { width: 108px; height: 48px; }
+.tile.on-ink { background: #221C14; color: #DED2BC; }
+.tile.on-sand { background: #E9E1D0; color: #221C14; }
+.files { list-style: none; margin: 0; padding: 0; max-width: 720px; }
+.files li { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; }
+.files li:last-child { border-bottom: 1px solid var(--line); }
+.files a { padding: 12px 0; }
+.files .value { color: var(--muted); white-space: nowrap; }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.shots .slot { min-height: 160px; color: var(--muted); }
+
+/* footer: pinned to the bottom of a short page */
+.ft { background: var(--raised); margin-top: auto; width: 100%; }
+.ft-in { padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.ft .lock { font-size: 15px; flex-basis: 100%; padding: 14px 0 6px; }
+.ft a:not(.lock), .ft .place { padding: 12px 0; }
+
+/* laptop, from 1024 px */
+@media (min-width: 1024px) {
+  .hd { padding: 28px 64px; max-width: 1152px; margin: 0 auto; }
+  .bd { padding: 0 64px 64px; max-width: 1152px; margin: 0 auto; }
+  .bd.after-hero { padding-top: 64px; }
+  .home-line { margin-top: 96px; font-size: 40px; line-height: 44px; letter-spacing: -.015em; }
+  .pg-head { margin-top: 64px; }
+  .card { flex-direction: row; }
+  .card .pic { width: 52%; min-height: 300px; }
+  .card .tx { flex: 1; padding: 32px; gap: 12px; }
+  .card .btns { display: flex; margin-top: 8px; }
+  .under-card { display: none; }
+  .hero-in { max-width: 1152px; margin: 0 auto; padding: 64px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+  .hero-in.solo { grid-template-columns: minmax(0, 1fr); }
+  .hero .slot { min-height: 360px; }
+  .hero.wm .pname { font-size: 48px; }
+  .hero.wm .endo { font-size: 14px; margin-top: 11px; }
+  .hero.beige .pname { font-size: 72px; }
+  .hero.beige .endo { font-size: 22px; margin-top: 16px; }
+  .hero .bar { width: 132px; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
+  .sound { max-width: 720px; }
+  .news.full li { grid-template-columns: 96px minmax(0, 1fr); }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; }
+  .shots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ft-in { padding: 16px 64px; max-width: 1152px; margin: 0 auto; }
+  .ft .lock { flex-basis: auto; margin-right: auto; padding: 0; }
+}
+
+/* wide, from 1440 px: Weather Machine's name at 56 px, endorsement 17 px, 13 px above */
+@media (min-width: 1440px) {
+  .hero.wm .pname { font-size: 56px; }
+  .hero.wm .endo { font-size: 17px; margin-top: 13px; }
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>States: pointer, focus, current page</title>
+<link rel="icon" href="../../site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site/css/site.css">
+<link rel="stylesheet" href="reference.css">
+</head>
+<body>
+<main class="spec">
+<div class="spec-row head"><span class="label">Element</span><span class="label">Rest</span><span class="label">Pointer over it</span><span class="label">Keyboard focus</span></div>
+<div class="spec-row"><span class="label">Nav link</span><div><nav class="nav"><a class="" href="#x">News</a></nav></div><div><nav class="nav"><a class=" is-hover" href="#x">News</a></nav></div><div><nav class="nav"><a class=" is-focus" href="#x">News</a></nav></div></div>
+<div class="spec-row"><span class="label">Nav link, current page</span><div><nav class="nav"><a href="#x" aria-current="page">News</a></nav></div><div><nav class="nav"><a href="#x" aria-current="page">News</a></nav></div><div><nav class="nav"><a class="is-focus" href="#x" aria-current="page">News</a></nav></div></div>
+<div class="spec-row"><span class="label">Text link</span><div><a class="text" href="#x">Press kit</a></div><div><a class="text is-hover" href="#x">Press kit</a></div><div><a class="text is-focus" href="#x">Press kit</a></div></div>
+<div class="spec-row"><span class="label">Button</span><div><a class="btn" href="#x">Listen on the web</a></div><div><a class="btn is-hover" href="#x">Listen on the web</a></div><div><a class="btn is-focus" href="#x">Listen on the web</a></div></div>
+<div class="spec-row"><span class="label">Product name on a card</span><div><span class="name-wm"><a class="" href="#x">Weather Machine</a></span></div><div><span class="name-wm"><a class=" is-hover" href="#x">Weather Machine</a></span></div><div><span class="name-wm"><a class=" is-focus" href="#x">Weather Machine</a></span></div></div>
+<div class="spec-row"><span class="label">Play</span><div><button class="play" type="button" aria-label="Play"><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z" fill="currentColor"></path></svg></button></div><div><button class="play is-hover" type="button" aria-label="Play"><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z" fill="currentColor"></path></svg></button></div><div><button class="play is-focus" type="button" aria-label="Play"><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z" fill="currentColor"></path></svg></button></div></div>
+<div class="spec-row hero wm"><span class="label">Button in the Weather Machine hero</span><div><a class="btn" href="#x">App Store</a></div><div><a class="btn is-hover" href="#x">App Store</a></div><div><a class="btn is-focus" href="#x">App Store</a></div></div>
+<div class="spec-row hero beige"><span class="label">Button in an Office beige hero</span><div><a class="btn" href="#x">Download</a></div><div><a class="btn is-hover" href="#x">Download</a></div><div><a class="btn is-focus" href="#x">Download</a></div></div>
+<div class="spec-note">
+<p class="value">Colour changes over 200 ms, ease-out. Everything else fades: opacity, 600 ms, ease-out.</p>
+<p class="value">Nothing slides, bounces or scales. Under prefers-reduced-motion there is no motion.</p>
+<p class="value">Focus ring: 2 px lamp, 2 px offset. Inside a product hero, pointer and focus use the product's own text colour.</p>
+</div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+/* Only for design/reference/states.html: draws hover and focus without a pointer. Never ship this. */
+a.is-hover, .nav a.is-hover { color: var(--lamp); }
+.btn.is-hover, .play.is-hover { color: var(--lamp); border-color: var(--lamp); }
+.is-focus { outline: 2px solid var(--lamp); outline-offset: 2px; }
+.hero a.is-hover { color: var(--p-text); border-color: var(--p-text); }
+.hero .is-focus { outline-color: var(--p-text); }
+.spec { padding: 32px; display: flex; flex-direction: column; gap: 0; }
+.spec-row { display: grid; grid-template-columns: 180px repeat(3, minmax(0, 1fr)); gap: 24px; align-items: center; justify-items: start; border-top: 1px solid var(--line); padding: 20px 16px; min-height: 84px; }
+.spec-row.head { border-top: 0; min-height: 0; padding-top: 0; padding-bottom: 12px; }
+.spec-note { padding: 24px 16px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; color: var(--muted); }
+
