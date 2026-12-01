@@ -1,8 +1,9 @@
 # Publishes site/ to GitHub Pages.
-# Manual only for now: the site still has open slots, and nothing with brackets ships.
-# At launch, add a push trigger on main:
+# Manual only for now. At launch, add a push trigger on main:
 #   push:
 #     branches: [main]
+# Build and deploy are 2 jobs, as in GitHub's own starter: with 1 job, deploy-pages
+# asked for the artifact before it was listed and found 0.
 name: Pages
 
 on:
@@ -19,11 +20,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Refuse to publish open slots
@@ -36,5 +34,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
