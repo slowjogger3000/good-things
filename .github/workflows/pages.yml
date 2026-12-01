@@ -1,12 +1,12 @@
-# Publishes site/ to GitHub Pages.
-# Manual only for now. At launch, add a push trigger on main:
-#   push:
-#     branches: [main]
+# Publishes site/ to GitHub Pages on every push to main, and on demand from the Actions tab.
+# The build job refuses to publish if any HTML file still has a bracket (an open slot).
 # Build and deploy are 2 jobs, as in GitHub's own starter: with 1 job, deploy-pages
 # asked for the artifact before it was listed and found 0.
 name: Pages
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
